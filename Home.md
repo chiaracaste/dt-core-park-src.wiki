@@ -3,7 +3,7 @@
 ## Mission and Scope
 
 ### Motivation 
-A desirable feature of Duckietown is the ability to park Duckiebots in a safe static state. The parking feature replicates the familiar scenario in real world driving when the driver no longer needs the transportation service offered by the vehicle. Parking allows the vehicle to be stored in a safe static state, without obstructing active Duckietown traffic, until the vehicle is summoned for further transportation services within Duckietown. Additionally, a parking feature allows for a variety of other benefits within Duckietown such as decreased traffic congestion on the roads as well as the potential for the recharging of the Duckiebot batteries while in a parked state.
+A desirable feature of Duckietown is the ability to park Duckiebots in a **safe static state**. The parking feature replicates the familiar scenario in real world driving when the driver no longer needs the transportation service offered by the vehicle. Parking allows the vehicle to be stored in a safe static state, without obstructing active Duckietown traffic, until the vehicle is summoned for further transportation services within Duckietown. Additionally, a parking feature allows for a variety of other benefits within Duckietown such as decreased traffic congestion on the roads as well as the potential for the recharging of the Duckiebot batteries while in a parked state.
 
 
 
@@ -27,7 +27,8 @@ In order to make the robot to recognize blue lines I've made some changes to the
 The package “slim_parking” has been initially realized  as a replacement package for the Lane Filter package. The reason is that the scope of this package was to generate an estimation of the position of the robot  respect to the center of the blue line, where the position is defined as the lateral and the angular error from the center of the line. This value will be used from the Controller node to generate the control signal,  so despite moving the position estimation from the center of the line to the center of the blue line the Controller will still bring this error to zero.
 The main change to the code concerns the  interface of the lane filter node, where to generate the estimation of the robot position I added the following procedure, which calculates an estimation for each segment (it generates a vote for one segment). All estimates then will be processed as usual.
 
-`     def generateVote(self, segment):
+``` 
+    def generateVote(self, segment):
         p1 = np.array([segment.points[0].x, segment.points[0].y])
         p2 = np.array([segment.points[1].x, segment.points[1].y])
         t_hat = (p2 - p1) / np.linalg.norm(p2 - p1)
@@ -46,8 +47,29 @@ The main change to the code concerns the  interface of the lane filter node, whe
         d_i = (d1 + d2) / 2
 
         phi_i = np.arcsin(t_hat[1])
-`
+```
+
+## Parking 
+
+The package implemented manages the manages the entire maneuver, modifying the parameters, in particular those of the PID controller, at each state transition.
+The FSM state transitions are shown in the figure below.
 
 ## How to test the code on the gym
 
+To test the code on the Duckietown Gym you can replace the code of the `/challenge-aido_LF-baseline-duckietown/1_develop/catkin_ws/src` folder with the folders you find [here](https://github.com/chiaracaste/duckietown-gym_src).
+
+To add the tiles and the parking sign you can read [this](https://github.com/isarlab-department-engineering/dt-docs-introduction/wiki/Gym-Duckietown,-the-simulator).
+
 ## How to test the code on the real robot
+
+In the real robot three images have been modified in order to run the parking simulation: 
+* The dt-core image, which contains the demo code.
+* The code of the two interfaces: car-interface and duckiebot-interface. The main changes that I have done, that can be replicated to make interface containers working with the demo, are the content of the .msg files (FSMState, Segment..) and I modified the speed constraints in the lane controller node which prevented the robot from moving at a negative speed.
+
+You can find the repo with the modified content of the src folders here:
+* [src-car-interface](https://github.com/chiaracaste/src-car-interface)
+* [src-duckiebot-interface](https://github.com/chiaracaste/src-duckiebot-interface)
+* [dt-core-park-src](https://github.com/chiaracaste/dt-core-park-src)
+
+ 
+
