@@ -25,7 +25,7 @@ In order to make the robot to recognize blue lines I've made some changes to the
 ### Line Following
 
 The package “slim_parking” has been initially realized  as a replacement package for the Lane Filter package. The reason is that the scope of this package was to generate an estimation of the position of the robot  respect to the center of the blue line, where the position is defined as the lateral and the angular error from the center of the line. This value will be used from the Controller node to generate the control signal,  so despite moving the position estimation from the center of the line to the center of the blue line the Controller will still bring this error to zero.
-The main change to the code concerns the  interface of the lane filter node, where to generate the estimation of the robot position I added the following procedure, which calculates an estimation for each segment (it generates a vote for one segment). All estimates then will be processed as usual.
+The main change to the code concerns the  interface of the lane filter node, where to generate the estimation of the robot position I added the following procedure, which calculates a vote for each segment processed. All estimates then will be processed as usual.
 
 ``` 
     def generateVote(self, segment):
@@ -51,7 +51,7 @@ The main change to the code concerns the  interface of the lane filter node, whe
 
 ## Parking 
 
-The package implemented manages the manages the entire maneuver, modifying the parameters, in particular those of the PID controller, at each state transition.
+The package implemented manages the entire maneuver, modifying the parameters, in particular those of the PID controller, at each state transition.
 The FSM state transitions are shown in the figure below.
 
 ## How to test the code on the gym
